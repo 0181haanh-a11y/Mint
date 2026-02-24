@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#1e1e2f;
+    color:white;
+    font-family: Georgia, serif;
+    text-align:center;
+}
+.container{
+    max-width:700px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+    <h1>Chưa đến lúc...</h1>
+    <div id="countdown"></div>
+</div>
+
+<script>
+
+const launchDate = new Date("2026-02-23T22:40:00+07:00").getTime();
+
+function updateCountdown(){
+    const now = new Date().getTime();
+    const distance = launchDate - now;
+
+    if(distance <= 0){
+        document.getElementById("content").innerHTML = `
+        <h1>Gửi cậu 💌</h1>
+        <p>
+        Bây giờ là 22h40.<br>
+        Chúc cậu ngủ ngon 🌙<br>
+        Mong giấc mơ của cậu thật dịu dàng.
+        </p>
+        `;
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / 1000 / 60) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        days + " ngày " + hours + " giờ " + minutes + " phút " + seconds + " giây";
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+</script>
+
+</body>
+</html>
